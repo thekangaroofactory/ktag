@@ -7,13 +7,16 @@ test_that("ktag works", {
   expect_error(ktag(), "KTAG_PATH environment variable is not set or path argument is empty.")
 
   # -- set variable
-  Sys.setenv("KTAG_PATH" = tempdir())
+  Sys.setenv("KTAG_PATH" = test_data_path)
   expect_warning(ktag(), "At least what should be passed to ... argument - call is ignored.")
   expect_warning(ktag(what = ""), "What is either NULL or empty. Check for missing id on a component with class ktag - event is ignored.")
   expect_warning(ktag(what = NULL), "What is either NULL or empty. Check for missing id on a component with class ktag - event is ignored.")
 
   # -- basics
   ktag(who = "unkwn", what = "my_btn")
-  expect_true(file.exists(file.path(tempdir(), "ktag.csv")))
+  expect_true(file.exists(file.path(test_data_path, "ktag.csv")))
 
 })
+
+# -- clean
+cleanup()
