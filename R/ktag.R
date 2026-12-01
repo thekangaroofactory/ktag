@@ -68,7 +68,7 @@ ktag <- function(..., path = Sys.getenv("KTAG_PATH")){
 
   if(path != ""){
     f_exists <- file.exists(file.path(path, "ktag.csv"))
-    iker::save_data(x, connector = list(path = path, file = "ktag.csv"), append = f_exists)}
+    iker::save_data(arg_list, connector = list(path = path, file = "ktag.csv"), append = f_exists)}
 
 
   # ////
