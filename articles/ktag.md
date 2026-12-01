@@ -22,6 +22,7 @@ On the server side, call the
 function:
 
 ``` r
+
 # -- monitor the app in a single call ktag::record()
 ```
 
