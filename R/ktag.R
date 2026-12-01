@@ -60,18 +60,26 @@ ktag <- function(..., path = Sys.getenv("KTAG_PATH")){
   arg_list$what <- utils::tail(unlist(strsplit(arg_list$what, split = "-")), 1L)
   if(!"how" %in% names(arg_list) || is.null(arg_list$how))
     arg_list$how <- NA
-  arg_list <- arg_list[c('who', 'when', 'where', 'what', 'how')]
+  arg_list <- as.data.frame(arg_list[c('who', 'when', 'where', 'what', 'how')])
 
-  # -- write
-  x <- as.data.frame(arg_list)
-  f_exists <- !file.exists(file.path(path, "ktag.csv"))
-  utils::write.table(x,
-                     file = file.path(path, "ktag.csv"),
-                     append = !f_exists,
-                     sep = ",",
-                     quote = FALSE,
-                     col.names = f_exists,
-                     row.names = FALSE,
-                     fileEncoding = "UTF-8")
+
+  # ////////////////////////////////////////////////////////////////////////////
+  # File
+
+  if(path != ""){
+    f_exists <- file.exists(file.path(path, "ktag.csv"))
+    iker::save_data(x, connector = list(path = path, file = "ktag.csv"), append = f_exists)}
+
+
+  # ////
+  # Supabase
+
+  # Sys.setenv("SUPABASE_API_URL" = "https://<project_ref>.supabase.co/rest/v1/")
+  # Sys.setenv("SUPABASE_API_KEY" = "<api_key>")
+  # Sys.setenv("SUPABASE_TABLE" = "xxx")
+  #
+  #
+  # save_data(connector = list(api = "supabase", table = "test"), data = data.frame(id = 2, comment = "test"))
+
 
 }
