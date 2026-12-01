@@ -32,11 +32,11 @@
 #' ktag(who = session$token, what = "namespace-action")
 #' }
 
-ktag <- function(..., path = Sys.getenv("KTAG_PATH")){
+ktag <- function(..., path = Sys.getenv("R_KTAG_PATH")){
 
   # -- check env
-  stopifnot("KTAG_PATH environment variable is not set or path argument is empty." = !identical(path, ""))
-  if(Sys.getenv("KTAG_STATE") == "OFF")
+  stopifnot("R_KTAG_PATH environment variable is not set or path argument is empty." = !identical(path, ""))
+  if(Sys.getenv("R_KTAG_STATE") == "OFF")
     return()
 
   # -- args

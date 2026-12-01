@@ -8,7 +8,7 @@ editor: visual
 
 ### Setup environment
 
-Set the `KTAG_PATH` environment variable to define the path where to store the log file (ktag.csv).
+Set the `R_KTAG_PATH` environment variable to define the path where to store the log file (ktag.csv).
 
 ### Tag components
 
@@ -29,4 +29,4 @@ FYI – the event listener is plugged on an input named `ktag_event` that should
 
 ## Disable recording
 
-It is possible to disable writing the output file by setting `KTAG_STATE=OFF` (most probably in development environment).
+It is possible to disable writing the output file by setting `R_KTAG_STATE=OFF` (most probably in development environment).
