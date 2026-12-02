@@ -1,6 +1,4 @@
-# motivations
-
-## Motivations
+# Motivations
 
 I used to have Google Analytics implemented on my website (it’s a
 R/Shiny app), but the platform feels a bit of an overkill to cover a
@@ -9,7 +7,7 @@ Another concern is about privacy since I can’t control what is collected
 & tracked.
 
 In a recent update, I removed all Google tags from this app and wanted
-to quickly replace it by *something* to monitor basic user actions
+to quickly replace them by *something* to monitor basic user actions
 (navigation, specific buttons or links and a few inputs).  
 The easiest path was to replace de `gtag` CSS class set on my components
 by a `ktag` one and basically reuse the very few JavaScript code to send
@@ -25,4 +23,4 @@ with the following parameters:
 - reuse the track components based on CSS class approach
 - implement the app monitoring in a single call (on server side)
 - have no data loaded in session (except a single event observer)
-- local save to a .csv file (append events to the log)
+- local save to a .csv file or PostgreSQL cloud

@@ -1,4 +1,4 @@
-# supported-components
+# Supported components
 
 ## Inputs
 
@@ -11,9 +11,9 @@ For other inputs (for example selectInput or numericInput), it’s not
 possible to set a CSS class directly on them from the app code.
 
 That being said, it may never be necessary to cover them all since this
-package does not address the track-everything use case. Instead, you may
-want to fire specific direct calls from the server side using the input
-values as *how* values (ex: compute plot with filters).
+package does not address the *track-everything* use case. Instead, you
+may want to fire specific direct calls from the server side using the
+input values as *how* values (ex: compute plot with filters).
 
 ## Navigation
 

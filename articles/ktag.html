@@ -21,7 +21,7 @@
 
     <a class="navbar-brand me-2" href="../index.html">ktag</a>
 
-    <small class="nav-text text-muted me-auto" data-bs-toggle="tooltip" data-bs-placement="bottom" title="">0.0.0.9000</small>
+    <small class="nav-text text-muted me-auto" data-bs-toggle="tooltip" data-bs-placement="bottom" title="">0.9.0</small>
 
 
     <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbar" aria-controls="navbar" aria-expanded="false" aria-label="Toggle navigation">
@@ -35,8 +35,8 @@
 <li class="nav-item dropdown">
   <button class="nav-link dropdown-toggle" type="button" id="dropdown-articles" data-bs-toggle="dropdown" aria-expanded="false" aria-haspopup="true">Articles</button>
   <ul class="dropdown-menu" aria-labelledby="dropdown-articles">
-<li><a class="dropdown-item" href="../articles/motivations.html">motivations</a></li>
-    <li><a class="dropdown-item" href="../articles/supported-components.html">supported-components</a></li>
+<li><a class="dropdown-item" href="../articles/motivations.html">Motivations</a></li>
+    <li><a class="dropdown-item" href="../articles/supported-components.html">Supported components</a></li>
   </ul>
 </li>
       </ul>
@@ -75,25 +75,59 @@
 
 
 
-    <section class="level2"><h2 id="get-started">Get Started<a class="anchor" aria-label="anchor" href="#get-started"></a>
+    <section class="section level2"><h2 id="getting-started">Getting Started<a class="anchor" aria-label="anchor" href="#getting-started"></a>
 </h2>
-<section class="level3"><h3 id="setup-environment">Setup environment<a class="anchor" aria-label="anchor" href="#setup-environment"></a>
+<section class="level2"><h3 id="setup-environment">Setup environment<a class="anchor" aria-label="anchor" href="#setup-environment"></a>
 </h3>
-<p>Set the <code>KTAG_PATH</code> environment variable to define the path where to store the log file (ktag.csv).</p>
-</section><section class="level3"><h3 id="tag-components">Tag components<a class="anchor" aria-label="anchor" href="#tag-components"></a>
+<p>The package detects the targeted storage mode based on environment variables:</p>
+<section class="level3"><h4 id="file">File<a class="anchor" aria-label="anchor" href="#file"></a>
+</h4>
+<ul>
+<li>
+<code>R_KTAG_PATH</code> : path where the <em>ktag.csv</em> file will be stored.</li>
+</ul></section><section class="level3"><h4 id="postgresql-cloud-supabase">PostgreSQL Cloud (Supabase)<a class="anchor" aria-label="anchor" href="#postgresql-cloud-supabase"></a>
+</h4>
+<ul>
+<li>
+<code>R_KTAG_URL</code> : the URL of the API (“https://&lt;project_ref&gt;.supabase.co/rest/v1/”)</li>
+<li>
+<code>R_KTAG_KEY</code> : the API key</li>
+<li>
+<code>R_KTAG_TABLE</code> : the name of the target table</li>
+</ul></section></section><section class="level2"><h3 id="tag-components">Tag components<a class="anchor" aria-label="anchor" href="#tag-components"></a>
 </h3>
-<p>Add the <code>ktag</code> class to specific inputs you want to track (see supported types).<br>
-Note: this CSS class is not defined anywhere so it won’t apply any style. It will just serve as a JQuery <a href="https://api.jquery.com/category/selectors/" class="external-link">selector</a>.</p>
-</section><section class="level3"><h3 id="init-recording">Init recording<a class="anchor" aria-label="anchor" href="#init-recording"></a>
+<p>Add the <code>ktag</code> class to specific inputs you want to track (see <a href="articles/supported-components.html">supported</a> components).</p>
+<div>
+<blockquote>
+<p><strong>Tip</strong></p>
+<p>A helper function is available to add the CSS class:</p>
+<div class="cell">
+<div class="sourceCode cell-code" id="cb1"><pre class="downlit sourceCode r">
+<code class="sourceCode R"><span><span class="fu">ktag</span><span class="fu">::</span><span class="fu"><a href="../reference/with_tag.html">with_tag</a></span><span class="op">(</span></span>
+<span>  <span class="fu">actionButton</span><span class="op">(</span>inputId <span class="op">=</span> <span class="st">"my_btn"</span>, label <span class="op">=</span> <span class="st">"click"</span><span class="op">)</span><span class="op">)</span></span></code></pre></div>
+</div>
+</blockquote>
+</div>
+<p>Note: this CSS class is not defined anywhere so it won’t apply any style.<br>
+It will just serve as a JQuery selector.</p>
+</section><section class="level2"><h3 id="init-recording">Init recording<a class="anchor" aria-label="anchor" href="#init-recording"></a>
 </h3>
-<p>On the server side, call the <code><a href="../reference/record.html">record()</a></code> function:</p>
-<div class="sourceCode" id="cb1"><pre class="downlit sourceCode r">
-<code class="sourceCode R"><span><span class="co"># -- monitor the app in a single call ktag::record()</span></span></code></pre></div>
-<p>There is no need to insert the JavaScript code on UI side – It’s all wrapped into the <code><a href="../reference/record.html">record()</a></code> function: insert the JavaScript, log session start, register session end callback, create a (single) event listener.</p>
-<p>FYI – the event listener is plugged on an input named <code>ktag_event</code> that should not be used anywhere inside the app to ensure uniqueness.</p>
-</section></section><section class="level2"><h2 id="disable-recording">Disable recording<a class="anchor" aria-label="anchor" href="#disable-recording"></a>
+<p>On the <strong>server</strong> side of the Shiny app, call the <code><a href="../reference/record.html">record()</a></code> function:</p>
+<div class="sourceCode" id="cb2"><pre class="downlit sourceCode r">
+<code class="sourceCode R"><span><span class="co"># -- monitor the app in a single call</span></span>
+<span><span class="fu">ktag</span><span class="fu">::</span><span class="fu"><a href="../reference/record.html">record</a></span><span class="op">(</span><span class="op">)</span></span></code></pre></div>
+<p>There is no need to insert the JavaScript code on UI side – It’s all wrapped into the <code><a href="../reference/record.html">record()</a></code> function:</p>
+<ul>
+<li>insert the JavaScript on client side</li>
+<li>log session start</li>
+<li>register session end callback</li>
+<li>create the event listener.</li>
+</ul>
+<p>FYI – the event listener is plugged on an input named <code>ktag_event</code> that should not be used anywhere else inside the app to ensure uniqueness.</p>
+</section></section><section class="section level2"><h2 id="disable-recording">Disable recording<a class="anchor" aria-label="anchor" href="#disable-recording"></a>
 </h2>
-<p>It is possible to disable writing the output file by setting <code>KTAG_STATE=OFF</code> (most probably in development environment).</p>
+<p>It is possible to disable writing the output file by setting the environment variable: <code>R_KTAG_STATE=OFF</code><br>
+(most probably in development environment).</p>
 </section><script id="quarto-html-after-body" type="application/javascript">
   window.document.addEventListener("DOMContentLoaded", function (event) {
       var localhostRegex = new RegExp(/^(?:http|https):\/\/localhost\:?[0-9]*\//);

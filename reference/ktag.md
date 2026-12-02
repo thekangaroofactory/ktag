@@ -5,7 +5,7 @@ Log User Actions
 ## Usage
 
 ``` r
-ktag(..., path = Sys.getenv("KTAG_PATH"))
+ktag(..., path = Sys.getenv("R_KTAG_PATH"))
 ```
 
 ## Arguments

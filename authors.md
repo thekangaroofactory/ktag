@@ -7,14 +7,13 @@
 
 ## Citation
 
-Peret P (2026). *ktag: R Package for Targeted Shiny Analytics*. R
-package version 0.0.0.9000,
-<https://thekangaroofactory.github.io/ktag/>.
+Peret P (2026). *ktag: Targeted Shiny Analytics*. R package version
+0.9.0, <https://thekangaroofactory.github.io/ktag/>.
 
     @Manual{,
-      title = {ktag: R Package for Targeted Shiny Analytics},
+      title = {ktag: Targeted Shiny Analytics},
       author = {Philippe Peret},
       year = {2026},
-      note = {R package version 0.0.0.9000},
+      note = {R package version 0.9.0},
       url = {https://thekangaroofactory.github.io/ktag/},
     }
