@@ -36,6 +36,8 @@ ktag <- function(..., path = Sys.getenv("R_KTAG_PATH")){
   # -- check env
   if(path == "" && Sys.getenv("R_KTAG_URL") == "")
     stop("provide path or set one of R_KTAG_PATH or R_KTAG_URL.")
+  if(path != "" && Sys.getenv("R_KTAG_URL") != "")
+    warning("Both R_KTAG_PATH and R_KTAG_URL are set, save will go to file.")
 
   if(Sys.getenv("R_KTAG_STATE") == "OFF")
     return()
