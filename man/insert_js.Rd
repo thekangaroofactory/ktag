@@ -7,17 +7,17 @@
 insert_js(session = shiny::getDefaultReactiveDomain())
 }
 \arguments{
-\item{session}{the session object of the Shiny server function}
+\item{session}{the session object of the Shiny server function.}
 }
 \description{
-Insert the required JavaScript code from Server side#'
+Insert the required JavaScript code from Server side.
 }
 \details{
-This function is a wrapper around shiny::insertUI() to add the JavaScript
-from Server side. This way, no use_* call is needed in the UI.
+This function is internal.
 }
 \examples{
 \dontrun{
 insert_js()
 }
 }
+\keyword{internal}

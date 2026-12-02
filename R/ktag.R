@@ -25,18 +25,21 @@
 #'
 #' @importFrom utils head
 #' @importFrom utils tail
-#' @importFrom utils write.table
 #'
 #' @examples
 #' \dontrun{
 #' ktag(who = session$token, what = "namespace-action")
 #' }
 
-ktag <- function(..., path = Sys.getenv("KTAG_PATH")){
+ktag <- function(..., path = Sys.getenv("R_KTAG_PATH")){
 
   # -- check env
-  stopifnot("KTAG_PATH environment variable is not set or path argument is empty." = !identical(path, ""))
-  if(Sys.getenv("KTAG_STATE") == "OFF")
+  if(path == "" && Sys.getenv("R_KTAG_URL") == "")
+    stop("provide path or set one of R_KTAG_PATH or R_KTAG_URL.")
+  if(path != "" && Sys.getenv("R_KTAG_URL") != "")
+    warning("Both R_KTAG_PATH and R_KTAG_URL are set, save will go to file.")
+
+  if(Sys.getenv("R_KTAG_STATE") == "OFF")
     return()
 
   # -- args
@@ -62,24 +65,32 @@ ktag <- function(..., path = Sys.getenv("KTAG_PATH")){
     arg_list$how <- NA
   arg_list <- as.data.frame(arg_list[c('who', 'when', 'where', 'what', 'how')])
 
-
-  # ////////////////////////////////////////////////////////////////////////////
-  # File
-
+  # -- save
   if(path != ""){
+
+    # ////////////////////////////////////////////////////////////////////////////
+    # File
+
+    # Sys.setenv("R_KTAG_PATH" = "./foo")
+
     f_exists <- file.exists(file.path(path, "ktag.csv"))
-    iker::save_data(x, connector = list(path = path, file = "ktag.csv"), append = f_exists)}
+    iker::save_data(arg_list, connector = list(path = path, file = "ktag.csv"), append = f_exists)
 
+  } else {
 
-  # ////
-  # Supabase
+    # ////
+    # Supabase
 
-  # Sys.setenv("SUPABASE_API_URL" = "https://<project_ref>.supabase.co/rest/v1/")
-  # Sys.setenv("SUPABASE_API_KEY" = "<api_key>")
-  # Sys.setenv("SUPABASE_TABLE" = "xxx")
-  #
-  #
-  # save_data(connector = list(api = "supabase", table = "test"), data = data.frame(id = 2, comment = "test"))
+    # Sys.setenv("R_KTAG_URL" = "https://<project_ref>.supabase.co/rest/v1/")
+    # Sys.setenv("R_KTAG_KEY" = "<api_key>")
+    # Sys.setenv("R_KTAG_TABLE" = "xxx")
 
+    iker::save_data(connector = list(api = "supabase",
+                                     url = Sys.getenv("R_KTAG_URL"),
+                                     api_key = Sys.getenv("R_KTAG_KEY"),
+                                     table = Sys.getenv("R_KTAG_TABLE")),
+                    data = arg_list)
+
+  }
 
 }

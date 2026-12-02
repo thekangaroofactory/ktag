@@ -1,26 +1,31 @@
 Package: ktag
-Title: R Package for Targeted Shiny Analytics
-Version: 0.0.0.9000
+Title: Targeted Shiny Analytics
+Description: Provides features to do basic yet targeted shiny web analytics.
+Version: 0.9.0
+URL: https://thekangaroofactory.github.io/ktag/
 Authors@R: 
     person(given = "Philippe",
            family = "Peret",
            role = c("aut", "cre"),
            comment = c(ORCID = "0009-0003-9666-7490"),
            email = "philippe.peret@hotmail.com")
-Description: Provides features to do basic shiny web analytics.
 License: GPL (>= 3)
 Encoding: UTF-8
 Roxygen: list(markdown = TRUE)
-RoxygenNote: 7.3.3
 Imports:
-    htmltools,
-    shiny
-URL: https://thekangaroofactory.github.io/ktag/
+    iker,
+    ktools,
+    shiny,
+    rlang
 Suggests: 
     knitr,
     rmarkdown,
     quarto,
     testthat (>= 3.0.0)
+Remotes: 
+    thekangaroofactory/iker
+    thekangaroofactory/ktools
 VignetteBuilder: 
     quarto
 Config/testthat/edition: 3
+Config/roxygen2/version: 8.1.0

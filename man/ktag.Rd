@@ -4,7 +4,7 @@
 \alias{ktag}
 \title{Log User Actions}
 \usage{
-ktag(..., path = Sys.getenv("KTAG_PATH"))
+ktag(..., path = Sys.getenv("R_KTAG_PATH"))
 }
 \arguments{
 \item{...}{parameters to log (see details)}
