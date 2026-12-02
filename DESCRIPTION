@@ -23,7 +23,7 @@ Suggests:
     quarto,
     testthat (>= 3.0.0)
 Remotes: 
-    thekangaroofactory/iker
+    thekangaroofactory/iker,
     thekangaroofactory/ktools
 VignetteBuilder: 
     quarto
