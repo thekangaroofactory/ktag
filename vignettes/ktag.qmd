@@ -2,6 +2,11 @@
 title: "ktag"
 format: html
 editor: visual
+
+vignette: >
+  %\VignetteIndexEntry{ktag}
+  %\VignetteEngine{quarto::html}
+  %\VignetteEncoding{UTF-8}
 ---
 
 # Getting Started
@@ -34,7 +39,7 @@ ktag::with_tag(
 ```
 :::
 
-Note: this CSS class is not defined anywhere so it won't apply any style. \
+Note: this CSS class is not defined anywhere so it won't apply any style.\
 It will just serve as a JQuery selector.
 
 ## Init recording
@@ -57,5 +62,5 @@ FYI – the event listener is plugged on an input named `ktag_event` that should
 
 # Disable recording
 
-It is possible to disable writing the output file by setting the environment variable: `R_KTAG_STATE=OFF` \
+It is possible to disable writing the output file by setting the environment variable: `R_KTAG_STATE=OFF`\
 (most probably in development environment).

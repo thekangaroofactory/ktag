@@ -10,7 +10,7 @@
 #' @export
 #'
 #' @examples
-#' with_tag(actionButton(inputId = "test", label = "click"))
+#' with_tag(shiny::actionButton(inputId = "test", label = "click"))
 
 with_tag <- function(expr) {
 

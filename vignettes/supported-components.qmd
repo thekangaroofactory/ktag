@@ -2,6 +2,11 @@
 title: "Supported components"
 format: html
 editor: visual
+
+vignette: >
+  %\VignetteIndexEntry{supported-components}
+  %\VignetteEngine{quarto::html}
+  %\VignetteEncoding{UTF-8}
 ---
 
 ## Inputs

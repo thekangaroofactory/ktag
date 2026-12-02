@@ -14,7 +14,7 @@ Encoding: UTF-8
 Roxygen: list(markdown = TRUE)
 Imports:
     iker,
-    htmltools,
+    ktools,
     shiny,
     rlang
 Suggests: 
