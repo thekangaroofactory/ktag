@@ -13,7 +13,7 @@ License: GPL (>= 3)
 Encoding: UTF-8
 Roxygen: list(markdown = TRUE)
 Imports:
-    iker,
+    iker (>= 0.9.8),
     ktools,
     shiny,
     rlang
